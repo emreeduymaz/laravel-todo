@@ -247,7 +247,7 @@
     const card = document.querySelector(`[data-task-id="${taskId}"]`);
     if(!card) return;
     try{
-      const res = await fetch(`{{ url('/projects/'.$project->id) }}/tasks/${taskId}`, {
+      const res = await fetch(`{{ url('/projects/'.$project->slug) }}/tasks/${taskId}`, {
         method: 'PUT',
         headers: csrfHeader(),
         body: JSON.stringify({ status: newStatus })
